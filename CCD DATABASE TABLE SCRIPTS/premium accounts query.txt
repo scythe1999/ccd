@@ -1,0 +1,96 @@
+USE E_Commerce_db;
+GO
+
+IF OBJECT_ID('dbo.collections_main', 'U') IS NOT NULL
+    DROP TABLE dbo.collections_main;
+GO
+
+CREATE TABLE dbo.collections_main
+(
+    collections_id INT IDENTITY(1,1) NOT NULL,
+
+    affiliate             NVARCHAR(100) NULL,
+    sales_charge_invoice  NVARCHAR(100) NULL,
+    collection_reference  NVARCHAR(100) NULL,
+    delivery_date         NVARCHAR(30)  NULL,
+
+    customer_name                      NVARCHAR(MAX) NULL,
+    approved_terms                     NVARCHAR(MAX) NULL,
+    due_date                           NVARCHAR(MAX) NULL,
+
+    delivery_amount                    NVARCHAR(MAX) NULL,
+    invoice_amount                     NVARCHAR(MAX) NULL,
+    rc_amount                          NVARCHAR(MAX) NULL,
+
+    collection_date                    NVARCHAR(MAX) NULL,
+    collection_amount                  NVARCHAR(MAX) NULL,
+
+    bank_name                          NVARCHAR(MAX) NULL,
+    check_number                       NVARCHAR(MAX) NULL,
+    check_date                         NVARCHAR(MAX) NULL,
+
+    date_deposited                     NVARCHAR(MAX) NULL,
+    deposit_date                       NVARCHAR(MAX) NULL,
+
+    date_remitted                      NVARCHAR(MAX) NULL,
+    remittance_date                    NVARCHAR(MAX) NULL,
+
+    balance                            NVARCHAR(MAX) NULL,
+    withholding_tax_computation        NVARCHAR(MAX) NULL,
+    receipt_status                     NVARCHAR(MAX) NULL,
+
+    remarks_1                          NVARCHAR(MAX) NULL,
+    remarks_2                          NVARCHAR(MAX) NULL,
+
+    tin_num                            NVARCHAR(MAX) NULL,
+    registered_name                    NVARCHAR(MAX) NULL,
+    period_covered                     NVARCHAR(MAX) NULL,
+    amount_tax_base                    NVARCHAR(MAX) NULL,
+    tax_withheld                       NVARCHAR(MAX) NULL,
+    withholding_tax_breakdown          NVARCHAR(MAX) NULL,
+    transmittal_date_to_lrc            NVARCHAR(MAX) NULL,
+
+    cm_date                            NVARCHAR(MAX) NULL,
+    cm_reference                       NVARCHAR(MAX) NULL,
+    cm_amount                          NVARCHAR(MAX) NULL,
+
+    return_to_vendor                   NVARCHAR(MAX) NULL,
+    debit_memo                         NVARCHAR(MAX) NULL,
+    rc_amount_variance                 NVARCHAR(MAX) NULL,
+
+    listing_fee                        NVARCHAR(MAX) NULL,
+    netting_report                     NVARCHAR(MAX) NULL,
+    data_management_fee                NVARCHAR(MAX) NULL,
+    marketing_support                  NVARCHAR(MAX) NULL,
+    display_allowance                  NVARCHAR(MAX) NULL,
+    invoice_matching_adjustment        NVARCHAR(MAX) NULL,
+
+    other_deductions                   NVARCHAR(MAX) NULL,
+    total_deductions                   NVARCHAR(MAX) NULL,
+    deductions_for_plotting            NVARCHAR(MAX) NULL,
+
+    for_collection                     NVARCHAR(MAX) NULL,
+    payment_advise_reference           NVARCHAR(MAX) NULL,
+    payment_advise_date                NVARCHAR(MAX) NULL,
+    memorandum_reference               NVARCHAR(MAX) NULL,
+    memorandum_date                    NVARCHAR(MAX) NULL,
+    trade_letter_date_issued           NVARCHAR(MAX) NULL,
+
+    approved_amount_by_bod             NVARCHAR(MAX) NULL,
+    variance_balance_vs_amount_approved_by_bod NVARCHAR(MAX) NULL,
+    rtv_versus_cm                      NVARCHAR(MAX) NULL,
+
+    remarks_for_deduction              NVARCHAR(MAX) NULL,
+    remarks_for_deductions             NVARCHAR(MAX) NULL,
+    remarks2                           NVARCHAR(MAX) NULL,
+
+    source_client                      NVARCHAR(80)  NULL,
+    source_file                        NVARCHAR(260) NULL,
+
+    created_at DATETIME2(0) NOT NULL
+        CONSTRAINT DF_collections_main_created_at DEFAULT (SYSDATETIME()),
+
+    CONSTRAINT PK_collections_main
+        PRIMARY KEY CLUSTERED (collections_id)
+);
+GO

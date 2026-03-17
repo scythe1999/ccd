@@ -1,0 +1,49 @@
+
+
+CREATE TABLE dbo.CCD_distri_collections
+(
+    distri_id INT IDENTITY(1,1) NOT NULL,
+
+    affiliate        NVARCHAR(100) NULL,
+    ddr_si_no        NVARCHAR(100) NULL,
+    dor_cr_no        NVARCHAR(100) NULL,
+    date_of_delivery NVARCHAR(30)  NULL,
+
+    customer_name                      NVARCHAR(MAX) NULL,
+    credit_term                        NVARCHAR(MAX) NULL,
+    due_date                           NVARCHAR(MAX) NULL,
+    delivery_amount                    NVARCHAR(MAX) NULL,
+    date_of_collection                 NVARCHAR(MAX) NULL,
+    collection_amount                  NVARCHAR(MAX) NULL,
+    bank_name                          NVARCHAR(MAX) NULL,
+    check_number                       NVARCHAR(MAX) NULL,
+    check_date                         NVARCHAR(MAX) NULL,
+    variance                           NVARCHAR(MAX) NULL,
+    remarks_1                          NVARCHAR(MAX) NULL,
+    returns                            NVARCHAR(MAX) NULL,
+    discount                           NVARCHAR(MAX) NULL,
+    other_deductions                   NVARCHAR(MAX) NULL,
+    total_deduction                    NVARCHAR(MAX) NULL,
+    remaining_balance                  NVARCHAR(MAX) NULL,
+    check_date_vs_delivery_date        NVARCHAR(MAX) NULL,
+    remittance_date_vs_collection_date NVARCHAR(MAX) NULL,
+    collection_date_vs_delivery_date   NVARCHAR(MAX) NULL,
+    credit_term_compliance_cash        NVARCHAR(MAX) NULL,
+    credit_term_compliance_check       NVARCHAR(MAX) NULL,
+    mode_of_payment                    NVARCHAR(MAX) NULL,
+    deposit_status                     NVARCHAR(MAX) NULL,
+    date_deposited                     NVARCHAR(MAX) NULL,
+    date_remitted                      NVARCHAR(MAX) NULL,
+    remarks_2                          NVARCHAR(MAX) NULL,
+
+    source_client NVARCHAR(50)  NULL,
+    source_file   NVARCHAR(260) NULL,
+
+    created_at DATETIME2(0) NOT NULL
+        CONSTRAINT DF_distri_collections_created_at
+        DEFAULT (SYSDATETIME()),
+
+    CONSTRAINT PK_distri_collections
+        PRIMARY KEY CLUSTERED (distri_id)
+);
+GO

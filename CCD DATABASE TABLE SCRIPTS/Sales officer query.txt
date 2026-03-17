@@ -1,0 +1,76 @@
+USE [E_Commerce_db];
+GO
+
+-- Drop table if exists
+IF OBJECT_ID('dbo.pharmacy_collections', 'U') IS NOT NULL
+    DROP TABLE dbo.pharmacy_collections;
+GO
+
+-- Recreate table
+CREATE TABLE dbo.CCD_SO_collections (
+    id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+
+    date_of_delivery NVARCHAR(255) NULL,
+    pharmacy NVARCHAR(255) NULL,
+    approved_terms NVARCHAR(255) NULL,
+    due_date NVARCHAR(255) NULL,
+    affiliate NVARCHAR(255) NULL,
+    sales_charge_invoice NVARCHAR(255) NULL,
+    delivery_amount NVARCHAR(255) NULL,
+    cr_no NVARCHAR(255) NULL,
+    date_of_collection NVARCHAR(255) NULL,
+    cash_amount NVARCHAR(255) NULL,
+    collection_date_vs_delivery_date NVARCHAR(255) NULL,
+    bank_name NVARCHAR(255) NULL,
+    check_number NVARCHAR(255) NULL,
+    check_date NVARCHAR(255) NULL,
+    on_date_amount NVARCHAR(255) NULL,
+    pdc_amount NVARCHAR(255) NULL,
+    check_date_vs_delivery_date NVARCHAR(255) NULL,
+    variance NVARCHAR(255) NULL,
+    for_collection NVARCHAR(255) NULL,
+    w_tax NVARCHAR(255) NULL,
+    with_bir_form_2307 NVARCHAR(255) NULL,
+    credit_memo_amount NVARCHAR(255) NULL,
+    total_amount NVARCHAR(255) NULL,
+    credit_memo_number NVARCHAR(255) NULL,
+    scmd_confirmation NVARCHAR(255) NULL,
+    encoded NVARCHAR(255) NULL,
+    tin_no NVARCHAR(255) NULL,
+    registered_name NVARCHAR(255) NULL,
+    period_covered NVARCHAR(255) NULL,
+    amount_tax_base NVARCHAR(255) NULL,
+    tax_withheld NVARCHAR(255) NULL,
+    remarks_1 NVARCHAR(255) NULL,
+    remittance_date_bir_2307 NVARCHAR(255) NULL,
+    delivery_category NVARCHAR(255) NULL,
+    return_to_vendor NVARCHAR(255) NULL,
+    debit_memo NVARCHAR(255) NULL,
+    listing_fee NVARCHAR(255) NULL,
+    netting_report NVARCHAR(255) NULL,
+    data_management_fee NVARCHAR(255) NULL,
+    marketing_support NVARCHAR(255) NULL,
+    employee_charges NVARCHAR(255) NULL,
+    bad_debts NVARCHAR(255) NULL,
+    pwd_senior_citizen_discount NVARCHAR(255) NULL,
+    other_deductions NVARCHAR(255) NULL,
+    deductions_for_plotting NVARCHAR(255) NULL,
+    withholding_tax_evaluation NVARCHAR(255) NULL,
+    bir_form_2307_evaluation NVARCHAR(255) NULL,
+    collection_target_breakdown_evaluation NVARCHAR(255) NULL,
+    mode_of_payment NVARCHAR(255) NULL,
+    deposit_status NVARCHAR(255) NULL,
+    deposit_date NVARCHAR(255) NULL,
+    remittance_date NVARCHAR(255) NULL,
+    remarks_2 NVARCHAR(255) NULL,
+
+    -- ✅ New columns para hindi magbanggaan ang affiliates across areas
+    area NVARCHAR(100) NULL,
+    source_file NVARCHAR(255) NULL
+);
+GO
+
+-- Recommended index for speed + scoped deletes
+CREATE INDEX IX_pharmacy_collections_affiliate_area
+ON dbo.pharmacy_collections (affiliate, area);
+GO
